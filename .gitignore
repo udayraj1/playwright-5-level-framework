@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env
+.env.*
+!.env.example
+
+.vs/
+.hyperexecute/
+hyperexecute-cli.log
+hyperexecute.exe
+
+*.log
+.DS_Store
+.idea/
+.vscode/

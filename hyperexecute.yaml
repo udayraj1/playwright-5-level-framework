@@ -1,0 +1,47 @@
+---
+version: "0.1"
+matrix:
+  os: [win]
+  methods:
+    - "tests/test-scenario-1.spec.ts"
+    - "tests/test-scenario-2.spec.ts"
+    - "tests/test-scenario-3.spec.ts"
+  ltProject:
+    - "Chrome:latest:Windows10@lambdatest"
+    - "Chrome:latest:Linux@lambdatest"
+runson: ${matrix.os}
+combineTasksInMatrixMode: true
+concurrency: 2
+
+env:
+  LT_USERNAME: ${{.secrets.user}}
+  LT_ACCESS_KEY: ${{.secrets.key}}
+  PLAYWRIGHT_MESSAGE: Welcome to TestMu AI
+
+pre:
+  - npm ci
+  - npx playwright install chromium firefox webkit
+
+cacheKey: '{{ checksum "package-lock.json" }}'
+cacheDirectories:
+  - node_modules
+
+testSuites:
+  - npx playwright test $methods --config=./playwright.config.ts --project=$ltProject
+
+post:
+  - echo Post-test step completed
+
+report: true
+partialReports:
+  frameworkName: playwright
+  location: playwright-report
+  type: html
+
+mergeArtifacts: true
+uploadArtifacts:
+  - name: Playwright-HTML-Report
+    path:
+      - playwright-report/**
+
+jobLabel: [playwright-typescript, win, matrix]

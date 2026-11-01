@@ -1,0 +1,47 @@
+---
+version: "0.1"
+globalTimeout: 90
+testSuiteTimeout: 90
+testSuiteStep: 90
+runson: win
+autosplit: true
+retryOnFailure: false
+maxRetries: 1
+concurrency: 3
+
+env:
+  LT_USERNAME: ${{.secrets.user}}
+  LT_ACCESS_KEY: ${{.secrets.key}}
+  PLAYWRIGHT_MESSAGE: Welcome to TestMu AI
+
+pre:
+  - npm ci
+  - npx playwright install chromium firefox webkit
+
+cacheKey: '{{ checksum "package-lock.json" }}'
+cacheDirectories:
+  - node_modules
+
+testDiscovery:
+  type: raw
+  mode: remote
+  command: node discover-tests.cjs
+
+testRunnerCommand: npx playwright test $test --config=./playwright.config.ts --project=Chrome:latest:Windows10@lambdatest
+
+post:
+  - echo Post-test step completed
+
+report: true
+partialReports:
+  frameworkName: playwright
+  location: playwright-report
+  type: html
+
+mergeArtifacts: true
+uploadArtifacts:
+  - name: Playwright-HTML-Report
+    path:
+      - playwright-report/**
+
+jobLabel: [playwright-typescript, win, autosplit]

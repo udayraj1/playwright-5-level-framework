@@ -1,0 +1,210 @@
+accessibilityJob: false
+alwaysRunPostSteps: false
+appium: null
+betaFeature:
+    setPartiallyCompletedAsCompleted: false
+cacheDirectories:
+    - node_modules
+cacheKey: '{{ checksum "package-lock.json" }}'
+captureScreenRecordingForScenarios: false
+codeDirectory: playwright-101-Final
+collectLocalGitData: true
+combineTasksInMatrixMode: true
+concurrency: 2
+cypress: false
+differentialUpload:
+    enabled: false
+    forcedDisabled: false
+    ttlHours: null
+dynamicAllocation: false
+env:
+    LT_ACCESS_KEY: ${{.secrets.key}}
+    LT_USERNAME: ${{.secrets.user}}
+    PLAYWRIGHT_MESSAGE: Welcome to TestMu AI
+errorCategorizedOnFailureOnly: false
+framework:
+    additional_args: null
+    args:
+        appId: ""
+        appPath: ""
+        artifacts: false
+        autoGrantPermissions: false
+        avoidAppLaunch: false
+        customData: {}
+        darkMode: false
+        deviceSelectionStrategy: ""
+        devices: []
+        disableReleaseDevice: false
+        enableBluetooth: false
+        enableResultBundle: false
+        filters:
+            attributes: []
+        fixedIP: ""
+        isRealMobile: null
+        isVirtualDevice: false
+        language: ""
+        locale: ""
+        localhost: false
+        minorOsVersion: false
+        mitmProxy: false
+        mobileDC: null
+        networkHar: false
+        networkLogsOptions:
+            captureContent: false
+            excludeHosts: []
+            includeHosts: []
+        otherApps: []
+        platformName: ""
+        playwrightRD: false
+        preservedDevice: false
+        queueTimeout: 0
+        shards:
+            mappings: []
+        skipInstall: false
+        skipUninstallPreviousBuild: false
+        skipXMLOnRun: false
+        smartUI: null
+        testRemarks: false
+        testSuiteAppId: ""
+        testSuitePath: ""
+        uninstallPreviousBuild: false
+        xcTestPlanId: ""
+        xcTestPlanPath: ""
+    baseCommand: ""
+    defaultReports: false
+    discoveryFlags: []
+    discoveryMode: ""
+    discoveryType: ""
+    downloadURL: ""
+    flags: []
+    isTestNGXMLSuite: false
+    licenseKey: ""
+    name: ""
+    runnerFlags: []
+    toscaArgs: null
+    userdefinediscovery: false
+    version: ""
+    workingDirectory: ""
+globalPost:
+    commands: []
+    completed: false
+    disableEmail: false
+    downloadArtifacts: false
+    email:
+        linkValidity: 0
+        metaInfo: []
+        templatePath: ""
+        to: []
+    mode: ""
+    runson: ""
+    shell: ""
+    workingDirectory: ""
+globalPre:
+    commands: []
+    completed: false
+    location: ""
+    maxRetries: 0
+    mode: ""
+    runson: ""
+    shell: ""
+    type: ""
+    workingDirectory: ""
+    yamlPath: null
+jobID: df5c7812-1f02-4895-b8d5-01df2d4b3f6a
+jobLabel:
+    - playwright-typescript
+    - win
+    - matrix
+key: '********'
+localHTTPProxy: ""
+ltOptions: {}
+matrix:
+    ltProject:
+        - Chrome:latest:Windows10@lambdatest
+        - Chrome:latest:Linux@lambdatest
+    methods:
+        - tests/test-scenario-1.spec.ts
+        - tests/test-scenario-2.spec.ts
+        - tests/test-scenario-3.spec.ts
+    os:
+        - win
+maxRetriesPreSteps: 0
+mergeArtifacts: true
+meta: {}
+onpremEnv: ""
+partialReports:
+    type: html
+    location: playwright-report
+    frameworkName: playwright
+    email:
+        to: []
+        metaInfo: []
+        linkValidity: 0
+    configPath: ""
+    configPathURL: ""
+platformConfig: null
+post:
+    - echo Post-test step completed
+postDirectives:
+    commands:
+        - echo Post-test step completed
+    shell: ""
+    workingDirectory: ""
+pre:
+    - npm ci
+    - npx playwright install chromium firefox webkit
+preDirectives:
+    commands:
+        - npm ci
+        - npx playwright install chromium firefox webkit
+    maxRetries: 0
+    shell: ""
+    workingDirectory: ""
+project:
+    id: 01KE4W3DS164KFS3E5QEEHMXSV
+    name: LambdaTest Default Project
+    type: custom
+projectpath: ""
+regionConfig:
+    storage:
+        enabled: false
+        name: ""
+        platform: azure
+        region: ""
+    vm: []
+report: true
+runson: ${matrix.os}
+slackChannel: ""
+sourcePayload:
+    verifySSL: true
+sprofilePath: ""
+storageType: ""
+testDiscoveryResultV3: []
+testSuites:
+    - npx playwright test $methods --config=./playwright.config.ts --project=$ltProject
+testType: playwright
+triggerMode: false
+triggerSource: CLI
+tunnelOpts:
+    testsPerTunnel: 10
+unzipPayload: false
+uploadArtefacts:
+    - email:
+        linkValidity: 0
+        metaInfo: []
+        to: []
+      name: Playwright-HTML-Report
+      path:
+        - playwright-report/**
+uploadArtifacts:
+    - email:
+        linkValidity: 0
+        metaInfo: []
+        to: []
+      name: Playwright-HTML-Report
+      path:
+        - playwright-report/**
+user: udayrajsawant13
+version: "0.1"
+waitForArtefactsUpload: false
+whiteLabelProductTag: ""
