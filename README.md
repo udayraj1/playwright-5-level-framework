@@ -47,14 +47,27 @@ Before running the tests, you need:
    npm install
    ```
 
-2. Create a `.env` file in the project root with your LambdaTest credentials:
+2. Copy the sample environment file and add your credentials:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   On Windows PowerShell:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Update `.env` with your LambdaTest values:
 
    ```env
    LT_USERNAME=your_username
    LT_ACCESS_KEY=your_access_key
+   PLAYWRIGHT_MESSAGE=Welcome to TestMu AI
    ```
 
-3. Run the test suite:
+4. Run the test suite:
 
    ```bash
    npm test
