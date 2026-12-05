@@ -1,116 +1,79 @@
-# Playwright 102 Assignment
+# Playwright TypeScript Automation Framework
 
-This project contains a Playwright test suite for the TestMu AI playwright Playground, executed on LambdaTest across multiple browser and operating system combinations.
+A layered test automation framework built in 5 levels with Playwright and TypeScript.
+App under test: [SauceDemo](https://www.saucedemo.com)
 
-## Overview
+## Levels
 
-The suite validates 3 core UI scenarios and runs them across 2 LambdaTest environments, producing a total of 6 test executions:
+| Level | Focus | Status |
+|---|---|---|
+| 1 | E-commerce E2E core (POM, fixtures, data-driven) | Done |
+| 2 | API + UI hybrid | Planned |
+| 3 | AI-powered automation | Planned |
+| 4 | CI/CD and cross-browser pipeline | Planned |
+| 5 | Risk-based and self-healing tests | Planned |
 
-- Chrome on Windows 10
-- Chrome on Linux
+## Level 1 coverage
 
-## Scenarios covered
+18 tests across login, cart, sorting, checkout and data-driven scenarios:
 
-1. Simple Form Demo
-   - Enter a message
-   - Verify the submitted value is displayed in the output area
+- Login: valid, locked-out, multiple user types, invalid credentials
+- Cart: add and remove items, badge count
+- Sorting: price low to high and high to low
+- Checkout: full purchase flow
+- Data-driven: one test generated per product and per login case
+![Playwright HTML report](docs/report.png)
 
-2. Drag & Drop Sliders
-   - Move the slider from the default value of 15 to 95
-   - Validate the updated value
+## Tech
 
-3. Input Form Submit
-   - Submit the form without required data and confirm validation errors
-   - Fill all fields correctly
-   - Verify the success message appears
+Playwright, TypeScript, Page Object Model, custom fixtures, JSON test data, HTML reporting.
 
-## Tech stack
+## Project structure
 
-- Playwright
-- TypeScript
-- LambdaTest cloud grid
-- dotenv for environment configuration
-
-## Prerequisites
-
-Before running the tests, you need:
-
-- Node.js and npm installed
-- A LambdaTest account
-- Your LambdaTest username and access key
+```
+src/
+  pages/       Page objects (Login, Inventory, Cart, Checkout)
+  fixtures/    Custom fixtures (page injection, login setup)
+  data/        Test data (users, products)
+tests/
+  level1-e2e/  Level 1 specs
+  level2-api/  Level 2 specs (in progress)
+docs/          Supporting notes
+```
 
 ## Setup
 
-1. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-2. Copy the sample environment file and add your credentials:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-   On Windows PowerShell:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-3. Update `.env` with your LambdaTest values:
-
-   ```env
-   LT_USERNAME=your_username
-   LT_ACCESS_KEY=your_access_key
-   PLAYWRIGHT_MESSAGE=Welcome to TestMu AI
-   ```
-
-4. Run the test suite:
-
-   ```bash
-   npm test
-   ```
-
-## Windows setup
-
-On Windows PowerShell, use:
-
-```powershell
-$env:LT_USERNAME="your_username"
-$env:LT_ACCESS_KEY="your_access_key"
-npm test
+```bash
+npm install
+npx playwright install
 ```
 
-## LambdaTest configuration
+## Running tests
 
-The project uses the LambdaTest Playwright WebSocket endpoint and configures:
+```bash
+# all Level 1 tests
+npx playwright test --project=level1-e2e
 
-- browser: Chrome
-- browser version: latest
-- build name: `Playwright 102 Assignment`
-- test logs enabled
-- video, screenshots, and console logs enabled
+# smoke only (quote the tag on PowerShell)
+npx playwright test --project=level1-e2e --grep "@smoke"
 
-## Execution summary
+# headed / UI mode
+npx playwright test --project=level1-e2e --headed
+npx playwright test --ui
 
-- Total Playwright tests: 6
-- Total scenarios: 3
-- Execution environments: 2
+# open the HTML report
+npx playwright show-report
+```
 
-## TestMu Test IDs
+## Tags
 
-- HYPW-2963882-1793529167806-PYV
-- HYPW-2963882-1793529162647-DPA
-- HYPW-2963882-1793529148821-TGA
-- HYPW-2963882-1793529147387-TIF
-- HYPW-2963882-1793529123761-PEN
-- HYPW-2963882-1793529122033-WVY
+- `@smoke`: critical paths (login, checkout)
+- `@regression`: full coverage
 
+## Design notes
 
-> Report details are available in the TestMu HyperExecute dashboard under the Reports tab after execution.
-
-## Notes
-
-This project is designed for cloud-based execution and is suitable for automation workflows, certification exercises, and CI/CD test runs.
+- Page objects hold locators and actions. Specs hold intent and assertions only.
+- Fixtures inject page objects and handle login setup, replacing repeated setup code.
+- Data-driven tests generate one test per data row, so failures are isolated and clearly named in the report.
+- Stable `data-test` selectors are used wherever the app provides them.
+- Browser channel is set to Edge in the config for locked-down corporate machines.
