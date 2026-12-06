@@ -11,7 +11,20 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
+
+  
+
   projects: [
-    { name: 'level1-e2e', testDir: './tests/level1-e2e' },
-  ],
+  { name: 'level1-e2e', testDir: './tests/level1-e2e' },
+  {
+    name: 'level2-api',
+    testDir: './tests/level2-api',
+    use: { baseURL: 'https://automationexercise.com' },
+  },
+  {
+  name: 'level2-hybrid',
+  testDir: './tests/level2-hybrid',
+  use: { baseURL: 'https://automationexercise.com' },
+},
+],
 });

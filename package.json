@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "description": "Playwright 102 Certification Assignment - TestMu AI",
   "scripts": {
-    "test": "npx playwright test --config=playwright.config.ts",
-    "test:local": "npx playwright test --config=playwright.config.ts --project=local",
-    "typecheck": "tsc --noEmit"
-  },
+  "test": "playwright test",
+  "test:ui": "playwright test --project=level1-e2e",
+  "test:api": "playwright test --project=level2-api",
+  "test:hybrid": "playwright test --project=level2-hybrid",
+  "report": "playwright show-report"
+},
   "dependencies": {
     "@playwright/test": "^1.52.0",
     "dotenv": "^16.6.1",
-    "playwright": "^1.52.0"
+    "playwright": "^1.52.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

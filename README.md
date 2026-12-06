@@ -1,14 +1,15 @@
 # Playwright TypeScript Automation Framework
 
 A layered test automation framework built in 5 levels with Playwright and TypeScript.
-App under test: [SauceDemo](https://www.saucedemo.com)
+
+Apps under test: [SauceDemo](https://www.saucedemo.com) (UI) and [Automation Exercise](https://automationexercise.com) (API + hybrid).
 
 ## Levels
 
 | Level | Focus | Status |
 |---|---|---|
 | 1 | E-commerce E2E core (POM, fixtures, data-driven) | Done |
-| 2 | API + UI hybrid | Planned |
+| 2 | API + UI hybrid | Done |
 | 3 | AI-powered automation | Planned |
 | 4 | CI/CD and cross-browser pipeline | Planned |
 | 5 | Risk-based and self-healing tests | Planned |
@@ -22,23 +23,39 @@ App under test: [SauceDemo](https://www.saucedemo.com)
 - Sorting: price low to high and high to low
 - Checkout: full purchase flow
 - Data-driven: one test generated per product and per login case
+
 ![Playwright HTML report](docs/report.png)
+
+## Level 2 coverage
+
+15 tests across API, schema validation and hybrid flows:
+
+- API client layer (`src/api/`) wraps endpoints so specs never contain raw URLs
+- Schema validation with zod on product responses
+- Negative cases: missing parameters, unsupported methods, duplicate and deleted users
+- Hybrid fixture: user created via API, verified through the UI, removed via API in teardown
+
+![Level 2 report](docs/report-level2.png)
 
 ## Tech
 
-Playwright, TypeScript, Page Object Model, custom fixtures, JSON test data, HTML reporting.
+Playwright, TypeScript, Page Object Model, custom fixtures, API client layer, zod schema validation, JSON test data, HTML reporting.
 
 ## Project structure
 
 ```
 src/
-  pages/       Page objects (Login, Inventory, Cart, Checkout)
-  fixtures/    Custom fixtures (page injection, login setup)
-  data/        Test data (users, products)
+  api/         API clients (BaseApi, UserApi, ProductApi)
+  pages/       Page objects
+  fixtures/    base (UI), api, hybrid
+  schemas/     zod response schemas
+  utils/       Test data factories
+  data/        Static test data
 tests/
-  level1-e2e/  Level 1 specs
-  level2-api/  Level 2 specs (in progress)
-docs/          Supporting notes
+  level1-e2e/      SauceDemo UI tests
+  level2-api/      Automation Exercise API tests
+  level2-hybrid/   API setup + UI verification
+docs/          Screenshots and notes
 ```
 
 ## Setup
@@ -51,29 +68,16 @@ npx playwright install
 ## Running tests
 
 ```bash
-# all Level 1 tests
+# everything (33 tests)
+npx playwright test
+
+# by level
 npx playwright test --project=level1-e2e
+npx playwright test --project=level2-api
+npx playwright test --project=level2-hybrid
 
 # smoke only (quote the tag on PowerShell)
 npx playwright test --project=level1-e2e --grep "@smoke"
 
 # headed / UI mode
-npx playwright test --project=level1-e2e --headed
-npx playwright test --ui
-
-# open the HTML report
-npx playwright show-report
-```
-
-## Tags
-
-- `@smoke`: critical paths (login, checkout)
-- `@regression`: full coverage
-
-## Design notes
-
-- Page objects hold locators and actions. Specs hold intent and assertions only.
-- Fixtures inject page objects and handle login setup, replacing repeated setup code.
-- Data-driven tests generate one test per data row, so failures are isolated and clearly named in the report.
-- Stable `data-test` selectors are used wherever the app provides them.
-- Browser channel is set to Edge in the config for locked-down corporate machines.
+npx playwright test
