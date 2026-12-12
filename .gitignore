@@ -16,3 +16,5 @@ hyperexecute.exe
 .idea/
 .vscode/
 tests/TestMUScripts/
+allure-results/
+allure-report/

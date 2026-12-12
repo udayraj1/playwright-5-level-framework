@@ -1,10 +1,15 @@
 import { defineConfig } from '@playwright/test';
+import 'dotenv/config';
 
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
   retries: process.env.CI ? 2 : 0,
-  reporter: [['html', { open: 'never' }], ['list']],
+  reporter: [
+  ['list'],
+  ['html', { open: 'never' }],
+  ['allure-playwright'],
+],
   use: {
     baseURL: 'https://www.saucedemo.com',
     channel: 'msedge',
@@ -25,6 +30,11 @@ export default defineConfig({
   name: 'level2-hybrid',
   testDir: './tests/level2-hybrid',
   use: { baseURL: 'https://automationexercise.com' },
-},
+  },
+  {
+    name: 'level3-ai',
+    testDir: './tests/level-3-openAI',
+  },
+
 ],
 });
